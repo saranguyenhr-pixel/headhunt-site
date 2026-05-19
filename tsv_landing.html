@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talent Solutions Vietnam | Executive Search</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0B2545;--navy2:#0D2E52;
+  --blue:#1A6FC4;--blue2:#2280DC;--blue-light:#EAF3FC;--blue-mid:#BDDAF5;
+  --gold:#B8893A;--gold2:#D4A547;
+  --white:#FFFFFF;--off:#F7FAFD;--light:#EFF4F9;
+  --border:#DDEAF5;--border2:#C4D9EE;
+  --text:#0B2545;--body:#2C4A6B;--muted:#5A7A9A;--subtle:#8AAAC8;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit;cursor:pointer}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.a0{animation:fadeUp .65s ease both}
+.a1{animation:fadeUp .65s .08s ease both}
+.a2{animation:fadeUp .65s .16s ease both}
+.a3{animation:fadeUp .65s .24s ease both}
+.a4{animation:fadeUp .65s .32s ease both}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(11,37,69,.08)}
+.nav-inner{max-width:1160px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:11px;cursor:pointer}
+.logo-mark{width:40px;height:40px;flex-shrink:0}
+.lt1{font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:-.2px;display:block;line-height:1.2}
+.lt2{font-size:9px;font-weight:600;color:var(--blue);letter-spacing:2.5px;text-transform:uppercase;display:block;margin-top:1px}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-link{font-size:13.5px;color:var(--muted);font-weight:500;padding:7px 14px;border-radius:6px;transition:all .18s;cursor:pointer}
+.nav-link:hover,.nav-link.active{color:var(--navy);background:var(--blue-light)}
+.nav-cta{background:var(--navy);color:#fff!important;padding:9px 22px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-left:8px}
+.nav-cta:hover{background:var(--navy2);box-shadow:0 4px 14px rgba(11,37,69,.22)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.burger span{width:22px;height:1.5px;background:var(--navy);border-radius:2px;display:block}
+
+/* PAGE SYSTEM */
+.page{display:none}.page.active{display:block}
+
+/* LAYOUT */
+.wrap{max-width:1160px;margin:0 auto;padding:0 2.5rem}
+section{padding:100px 2.5rem}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow-line{width:28px;height:2px;background:var(--blue);border-radius:2px;flex-shrink:0}
+.eyebrow span{font-size:10.5px;font-weight:700;letter-spacing:2.8px;text-transform:uppercase;color:var(--blue)}
+.sec-title{font-family:var(--serif);font-size:clamp(28px,3vw,42px);font-weight:700;color:var(--navy);line-height:1.18;margin-bottom:16px;letter-spacing:-.3px}
+.sec-sub{font-size:16.5px;color:var(--body);line-height:1.8;max-width:560px}
+
+/* BUTTONS */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:13px 26px;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .22s;letter-spacing:.1px}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,111,196,.3)}
+.btn-primary svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}
+.btn-primary:hover svg{transform:translateX(3px)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--navy);padding:12px 24px;border-radius:7px;font-size:14px;font-weight:600;border:1.5px solid var(--border2);cursor:pointer;transition:all .22s}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);padding:12px 24px;border-radius:7px;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all .22s}
+.btn-white:hover{background:var(--off);box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.btn-white svg{width:15px;height:15px;stroke:var(--navy);fill:none;stroke-width:2}
+
+/* ══ HERO ══ */
+#hero{margin-top:68px;background:var(--navy);padding:0;min-height:90vh;display:flex;align-items:center;overflow:hidden;position:relative}
+.hero-dots{position:absolute;inset:0;opacity:.035;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:32px 32px}
+.hero-glow{position:absolute;right:-100px;top:-100px;width:700px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(26,111,196,.18) 0%,transparent 65%);pointer-events:none}
+.hero-glow2{position:absolute;left:-80px;bottom:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(26,111,196,.1) 0%,transparent 65%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:100px 2.5rem;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
+/* blue accent top bar */
+.hero-bar{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue) 0%,#4DB3F0 50%,transparent 100%)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:26px}
+.hero-eyebrow-dot{width:6px;height:6px;background:#4DB3F0;border-radius:50%;animation:pulse 2s infinite}
+.hero-eyebrow span{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.hero-eyebrow-sep{width:1px;height:12px;background:rgba(255,255,255,.18)}
+h1.hero-h1{font-family:var(--serif);font-size:clamp(34px,4vw,54px);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.5px;margin-bottom:22px}
+h1.hero-h1 em{color:#4DB3F0;font-style:italic}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.62);line-height:1.8;max-width:480px;margin-bottom:36px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:52px}
+.btn-hero-primary{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:13px 26px;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer;transition:all .22s}
+.btn-hero-primary:hover{background:var(--blue2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,111,196,.4)}
+.btn-hero-primary svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2}
+.btn-hero-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:12px 24px;border-radius:7px;font-size:14px;font-weight:500;border:1.5px solid rgba(255,255,255,.25);cursor:pointer;transition:all .22s}
+.btn-hero-outline:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.07)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:32px;border-top:1px solid rgba(255,255,255,.09)}
+.hstat-num{font-size:24px;font-weight:800;color:#fff;line-height:1;margin-bottom:4px}
+.hstat-label{font-size:10.5px;color:rgba(255,255,255,.4);letter-spacing:.8px;text-transform:uppercase}
+
+/* Hero right panel */
+.hero-panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:32px;animation:floatY 6s ease-in-out infinite}
+.hp-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px}
+.hp-head-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.hp-badge{background:rgba(77,179,240,.2);border:1px solid rgba(77,179,240,.3);color:#4DB3F0;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.8px}
+.hp-row{display:flex;gap:13px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.hp-row:last-child{border-bottom:none;padding-bottom:0}
+.hp-icon{width:36px;height:36px;border-radius:9px;background:rgba(26,111,196,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hp-icon svg{width:17px;height:17px;stroke:#4DB3F0;fill:none;stroke-width:1.8}
+.hp-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:4px}
+.hp-val{font-size:13.5px;font-weight:600;color:#fff;line-height:1.4}
+.hp-sub{font-size:11.5px;color:rgba(255,255,255,.38);margin-top:2px}
+
+/* ══ TRUST ══ */
+#trust{padding:52px 2.5rem;background:var(--white);border-bottom:1px solid var(--border)}
+.trust-label{font-size:10px;font-weight:700;letter-spacing:2.8px;text-transform:uppercase;color:var(--subtle);text-align:center;margin-bottom:28px}
+.trust-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tlogo{padding:9px 18px;border:1px solid var(--border);border-radius:7px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--white);transition:all .18s;letter-spacing:.2px}
+.tlogo:hover{border-color:var(--blue-mid);color:var(--navy);background:var(--blue-light)}
+
+/* ══ SERVICES ══ */
+#services{background:var(--off)}
+.services-inner{max-width:1160px;margin:0 auto}
+.services-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:52px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.svc-card{background:#fff;padding:36px 30px;position:relative;transition:all .22s;overflow:hidden}
+.svc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),#4DB3F0);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.svc-card:hover{background:var(--blue-light)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-num{font-size:10.5px;font-weight:700;letter-spacing:2px;color:var(--subtle);margin-bottom:18px}
+.svc-icon{width:48px;height:48px;border-radius:11px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:background .22s}
+.svc-icon svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.6;transition:stroke .22s}
+.svc-card:hover .svc-icon{background:var(--blue)}
+.svc-card:hover .svc-icon svg{stroke:#fff}
+.svc-card h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:-.1px}
+.svc-card p{font-size:13.5px;color:var(--body);line-height:1.72;margin-bottom:18px}
+.svc-link{font-size:12.5px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:5px}
+.svc-link svg{width:12px;height:12px;stroke:var(--blue);fill:none;stroke-width:2.5;transition:transform .2s}
+.svc-card:hover .svc-link svg{transform:translateX(3px)}
+
+/* ══ ABOUT STRIP ══ */
+#about-strip{background:var(--navy);padding:96px 2.5rem}
+.about-strip-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.as-eyebrow .eyebrow-line{background:rgba(255,255,255,.2)}
+.as-eyebrow span{color:#4DB3F0}
+.about-strip-title{font-family:var(--serif);font-size:clamp(26px,2.8vw,38px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:14px;letter-spacing:-.3px}
+.about-strip-sub{font-size:16px;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:28px}
+.about-strip-quote{padding:18px 20px;background:rgba(77,179,240,.1);border:1px solid rgba(77,179,240,.2);border-radius:10px;margin-bottom:28px}
+.about-strip-quote p{font-size:13.5px;color:rgba(255,255,255,.65);line-height:1.7;font-style:italic}
+.as-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.asm{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:22px;text-align:center}
+.asm strong{font-size:30px;font-weight:900;color:#fff;display:block;line-height:1;letter-spacing:-.5px}
+.asm strong span{font-size:16px;font-weight:600;color:#4DB3F0}
+.asm p{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;margin-top:5px}
+
+/* ══ INDUSTRIES ══ */
+#industries{background:var(--white)}
+.ind-header{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:52px}
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ind-card{border:1px solid var(--border);border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:12px;transition:all .22s;background:#fff}
+.ind-card:hover{border-color:var(--blue);background:var(--blue-light);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,111,196,.1)}
+.ind-icon{width:32px;height:32px;border-radius:7px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .22s}
+.ind-icon svg{width:15px;height:15px;stroke:var(--blue);fill:none;stroke-width:1.8;transition:stroke .22s}
+.ind-card:hover .ind-icon{background:var(--blue)}
+.ind-card:hover .ind-icon svg{stroke:#fff}
+.ind-name{font-size:13px;font-weight:600;color:var(--navy);line-height:1.3;transition:color .22s}
+.ind-card:hover .ind-name{color:var(--navy)}
+
+/* ══ POSITIONS ══ */
+#positions{background:var(--off)}
+.pos-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:32px}
+.pos-item{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--body);transition:all .18s}
+.pos-item:hover{border-color:var(--blue-mid);color:var(--navy);background:var(--blue-light)}
+.pos-dot{width:3px;height:18px;background:var(--blue);border-radius:2px;flex-shrink:0}
+.pos-callout{background:var(--navy);border-radius:14px;padding:32px;margin-bottom:14px}
+.pos-callout h4{font-size:12px;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.pos-callout-num{font-size:50px;font-weight:900;color:#fff;line-height:1;letter-spacing:-2px}
+.pos-callout-sub{font-size:13px;color:rgba(255,255,255,.42);margin-top:5px}
+.pos-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pm{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px}
+.pm strong{font-size:20px;font-weight:800;color:var(--navy);display:block;letter-spacing:-.3px}
+.pm span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+/* ══ WHY ══ */
+#why{background:var(--white)}
+.why-inner{max-width:1160px;margin:0 auto}
+.why-header{text-align:center;max-width:580px;margin:0 auto 52px}
+.why-header .eyebrow{justify-content:center}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why-card{background:var(--off);border:1px solid var(--border);border-radius:14px;padding:32px 28px;transition:all .25s;position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),#4DB3F0);opacity:0;transition:opacity .3s}
+.why-card:hover{box-shadow:0 12px 40px rgba(26,111,196,.1);transform:translateY(-3px);border-color:var(--blue-mid);background:#fff}
+.why-card:hover::before{opacity:1}
+.why-icon{width:46px;height:46px;border-radius:11px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:background .22s}
+.why-icon svg{width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:1.7;transition:stroke .22s}
+.why-card:hover .why-icon{background:var(--blue)}
+.why-card:hover .why-icon svg{stroke:#fff}
+.why-card h3{font-size:15.5px;font-weight:700;color:var(--navy);margin-bottom:9px;letter-spacing:-.1px}
+.why-card p{font-size:13.5px;color:var(--body);line-height:1.75}
+
+/* ══ PROCESS ══ */
+#process{background:var(--navy);padding:100px 2.5rem}
+.proc-inner{max-width:1160px;margin:0 auto}
+.proc-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.proc-title-eyebrow .eyebrow-line{background:rgba(255,255,255,.2)}
+.proc-title-eyebrow span{color:#4DB3F0}
+.proc-title{font-family:var(--serif);font-size:clamp(26px,2.8vw,38px);font-weight:700;color:#fff;line-height:1.2;letter-spacing:-.3px}
+.proc-sub{font-size:15.5px;color:rgba(255,255,255,.5);line-height:1.8}
+.proc-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.proc-steps::before{content:'';position:absolute;top:33px;left:calc(100%/12);width:calc(100% - 100%/6);height:1px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(77,179,240,.4),rgba(255,255,255,.06))}
+.proc-step{text-align:center;padding:0 8px;position:relative;z-index:1}
+.proc-circle{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:16px;font-weight:800;color:#fff;transition:all .25s}
+.proc-step:hover .proc-circle{background:var(--blue);border-color:var(--blue);box-shadow:0 0 28px rgba(26,111,196,.5)}
+.proc-step h3{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.88);margin-bottom:7px;line-height:1.3}
+.proc-step p{font-size:11.5px;color:rgba(255,255,255,.38);line-height:1.6}
+
+/* ══ TESTIMONIALS ══ */
+#testimonials{background:var(--off)}
+.testi-inner{max-width:1160px;margin:0 auto}
+.testi-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:48px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.testi-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:18px;transition:all .22s}
+.testi-card:hover{box-shadow:0 10px 36px rgba(26,111,196,.1);border-color:var(--blue-mid)}
+.testi-stars{display:flex;gap:3px;color:#E5A826;font-size:13px}
+.quote-mark{font-family:var(--serif);font-size:40px;color:var(--blue-mid);line-height:.6;margin-top:8px}
+.testi-top-row{display:flex;justify-content:space-between;align-items:flex-start}
+.testi-body{font-size:14px;color:var(--body);line-height:1.8;font-style:italic;flex:1}
+.testi-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.testi-av{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.testi-av.b{background:var(--blue)}
+.testi-av.g{background:#1A7A5C}
+.testi-name{font-size:13.5px;font-weight:700;color:var(--navy);display:block;margin-bottom:1px}
+.testi-role{font-size:11.5px;color:var(--muted)}
+
+/* ══ CTA ══ */
+#cta-section{background:var(--white);padding:100px 2.5rem}
+.cta-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+.cta-trust{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.cta-ti{display:flex;align-items:center;gap:12px}
+.cta-ti svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2;flex-shrink:0}
+.cta-ti span{font-size:14px;color:var(--body)}
+.cform{background:var(--off);border:1px solid var(--border);border-radius:18px;padding:38px}
+.cform-title{font-size:19px;font-weight:700;color:var(--navy);margin-bottom:5px;letter-spacing:-.1px}
+.cform-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ff{margin-bottom:12px}
+.ff label{font-size:10.5px;font-weight:700;color:var(--navy);letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:5px}
+.ff input,.ff select,.ff textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:7px;background:#fff;color:var(--text);font-size:14px;font-family:var(--sans);outline:none;transition:border-color .2s}
+.ff input:focus,.ff textarea:focus,.ff select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,111,196,.08)}
+.ff input::placeholder,.ff textarea::placeholder{color:var(--subtle)}
+.ff textarea{height:88px;resize:none}
+.ff select{color:var(--muted)}
+.form-btn{width:100%;background:var(--navy);color:#fff;border:none;padding:13px;border-radius:8px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:var(--sans);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;transition:all .22s}
+.form-btn:hover{background:var(--navy2);box-shadow:0 6px 20px rgba(11,37,69,.2)}
+.form-btn svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2}
+.form-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px}
+.form-note svg{width:12px;height:12px;stroke:var(--muted);fill:none;stroke-width:2}
+
+/* ══ FOOTER ══ */
+footer{background:var(--navy);padding:60px 2.5rem 34px}
+.footer-inner{max-width:1160px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:56px;margin-bottom:48px}
+.footer-desc{font-size:13.5px;color:rgba(255,255,255,.38);margin-top:14px;line-height:1.75;max-width:260px}
+.footer-tag{margin-top:18px;padding:12px 14px;background:rgba(77,179,240,.1);border:1px solid rgba(77,179,240,.18);border-radius:8px}
+.footer-tag p{font-size:11.5px;color:rgba(255,255,255,.42);font-style:italic}
+.fcol-h{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:14px}
+.fcol a{display:block;font-size:13px;color:rgba(255,255,255,.48);margin-bottom:10px;transition:color .18s}
+.fcol a:hover{color:rgba(255,255,255,.85)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.25)}
+.footer-badge{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(77,179,240,.55);border:1px solid rgba(77,179,240,.2);padding:4px 12px;border-radius:4px}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-inner,.about-strip-inner,.services-top,.ind-header,.testi-top,.cta-inner,.pos-inner,.proc-top{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .svc-grid,.why-grid,.testi-grid{grid-template-columns:1fr 1fr}
+  .ind-grid{grid-template-columns:repeat(3,1fr)}
+  .proc-steps{grid-template-columns:repeat(3,1fr)}
+  .proc-steps::before{display:none}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  section{padding:72px 1.5rem}
+  .svc-grid,.why-grid,.testi-grid{grid-template-columns:1fr}
+  .ind-grid{grid-template-columns:1fr 1fr}
+  .proc-steps{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .pos-grid{grid-template-columns:1fr}
+  nav .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:12px 1.5rem;border-bottom:1px solid var(--border);flex-direction:column;gap:2px}
+  nav .nav-links.open{display:flex}
+  .burger{display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="8" fill="#0B2545"/>
+        <circle cx="17.5" cy="17.5" r="8" stroke="#1A6FC4" stroke-width="2" fill="none"/>
+        <line x1="17.5" y1="13" x2="17.5" y2="22" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="13" y1="17.5" x2="22" y2="17.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="24.2" y1="24.2" x2="31" y2="31" stroke="#1A6FC4" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-text"><span class="lt1">Talent Solutions Vietnam</span><span class="lt2">Executive Search</span></div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-link active" onclick="showPage('home')" id="nav-home">Home</span>
+      <span class="nav-link" onclick="showPage('about')" id="nav-about">About</span>
+      <span class="nav-link" onclick="showPage('blog')" id="nav-blog">Insights</span>
+      <span class="nav-link" onclick="showPage('contact')" id="nav-contact">Contact</span>
+      <span class="nav-cta" onclick="showPage('contact')">Book Consultation</span>
+    </div>
+    <div class="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="page active" id="page-home">
+
+<section id="hero">
+  <div class="hero-bar"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div><div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow a0">
+        <span class="hero-eyebrow-dot"></span>
+        <span>Executive Search</span>
+        <span class="hero-eyebrow-sep"></span>
+        <span>Vietnam & APAC</span>
+        <span class="hero-eyebrow-sep"></span>
+        <span>Est. 2019</span>
+      </div>
+      <h1 class="hero-h1 a1">Right Talent for<br><em>Industrial Growth</em><br>in Vietnam</h1>
+      <p class="hero-sub a2">We help manufacturers, technical trading firms, and global companies hire reliable professionals faster — across engineering, operations, technical sales, and ICT.</p>
+      <div class="hero-actions a3">
+        <span class="btn-hero-primary" onclick="showPage('contact')">Book a Consultation <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></span>
+        <span class="btn-hero-outline" onclick="showPage('about')">Our Approach</span>
+      </div>
+      <div class="hero-stats a4">
+        <div><div class="hstat-num">2019</div><div class="hstat-label">Established</div></div>
+        <div><div class="hstat-num">10K+</div><div class="hstat-label">Candidates</div></div>
+        <div><div class="hstat-num">100+</div><div class="hstat-label">Clients</div></div>
+        <div><div class="hstat-num">C-Suite</div><div class="hstat-label">Expertise</div></div>
+      </div>
+    </div>
+    <div class="hero-right a2">
+      <div class="hero-panel">
+        <div class="hp-head">
+          <span class="hp-head-label">Active Practice Areas</span>
+          <span class="hp-badge">Vietnam · APAC</span>
+        </div>
+        <div class="hp-row">
+          <div class="hp-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+          <div><div class="hp-label">Core Sector</div><div class="hp-val">Industrial Manufacturing</div><div class="hp-sub">Electronics · Automotive · Automation · Engineering</div></div>
+        </div>
+        <div class="hp-row">
+          <div class="hp-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></div>
+          <div><div class="hp-label">Technology</div><div class="hp-val">ICT & Semiconductor</div><div class="hp-sub">IC Design · Embedded · Software · EDA</div></div>
+        </div>
+        <div class="hp-row">
+          <div class="hp-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <div><div class="hp-label">Level</div><div class="hp-val">Mid-Level to C-Suite</div><div class="hp-sub">Confidential · Factory setup · FDI support</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div id="trust">
+  <div class="wrap">
+    <div class="trust-label">Trusted by Global Industry Leaders</div>
+    <div class="trust-logos">
+      <div class="tlogo">Mercedes-Benz</div><div class="tlogo">Mitsubishi Electric</div>
+      <div class="tlogo">Daikin</div><div class="tlogo">Keyence</div>
+      <div class="tlogo">Michelin</div><div class="tlogo">Atlas Copco</div>
+      <div class="tlogo">DuPont</div><div class="tlogo">Omron</div>
+      <div class="tlogo">Renesas</div><div class="tlogo">Intel</div>
+      <div class="tlogo">Qualcomm</div><div class="tlogo">Kubota</div>
+      <div class="tlogo">Nagase & Co.</div><div class="tlogo">YKK</div>
+      <div class="tlogo">Hanwha Aero Engines</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-top reveal">
+      <div>
+        <div class="eyebrow"><div class="eyebrow-line"></div><span>What We Do</span></div>
+        <h2 class="sec-title">Our Practice Areas</h2>
+      </div>
+      <p class="sec-sub">We operate as a specialized partner — not a volume recruiter. Every mandate is handled by senior consultants with genuine domain expertise in your sector.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc-card"><div class="svc-num">01</div><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h3>Executive Search</h3><p>Confidential C-level and senior management search using direct headhunting. We identify, approach, and deliver fully assessed candidates.</p><div class="svc-link">Learn more <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></div></div>
+      <div class="svc-card"><div class="svc-num">02</div><div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div><h3>Industrial & Manufacturing</h3><p>Deep coverage across electronics, automotive, automation, and engineering. Our network spans Vietnam's entire industrial corridor.</p><div class="svc-link">Learn more <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></div></div>
+      <div class="svc-card"><div class="svc-num">03</div><div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Factory Setup Projects</h3><p>Parallel hiring support for greenfield factory launches. We build leadership teams from the ground up, within your project timeline.</p><div class="svc-link">Learn more <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></div></div>
+      <div class="svc-card"><div class="svc-num">04</div><div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/></svg></div><h3>ICT & Semiconductor</h3><p>IC design, embedded systems, software engineering, and technology leadership for Vietnam's fast-growing semiconductor ecosystem.</p><div class="svc-link">Learn more <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></div></div>
+      <div class="svc-card"><div class="svc-num">05</div><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><h3>Japanese FDI Support</h3><p>Specialized support for Japanese-invested enterprises requiring candidates who understand kaizen culture and quality standards.</p><div class="svc-link">Learn more <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></div></div>
+      <div class="svc-card"><div class="svc-num">06</div><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><h3>Professional & Finance</h3><p>Finance, HR, legal, supply chain, and operations leadership for industrial companies and foreign-invested enterprises across Vietnam.</p><div class="svc-link">Learn more <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section id="about-strip">
+  <div class="about-strip-inner">
+    <div class="reveal">
+      <div class="eyebrow as-eyebrow"><div class="eyebrow-line" style="background:rgba(255,255,255,.2)"></div><span style="color:#4DB3F0">About Us</span></div>
+      <h2 class="about-strip-title">Built by headhunters,<br>for demanding clients</h2>
+      <p class="about-strip-sub">Founded in 2019 by former consultants of global executive search firms. Built to deliver specialized, high-quality search for industrial and technical sectors in Vietnam and APAC.</p>
+      <div class="about-strip-quote"><p>"We operate as a lean, senior-led firm. Every mandate is handled by experienced consultants — no delegation to juniors, no volume shortcuts."</p></div>
+      <span class="btn-hero-primary" onclick="showPage('about')">Read Our Story <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></span>
+    </div>
+    <div class="as-metrics reveal">
+      <div class="asm"><strong>2019<span></span></strong><p>Year Established</p></div>
+      <div class="asm"><strong>10K<span>+</span></strong><p>Candidate Network</p></div>
+      <div class="asm"><strong>100<span>+</span></strong><p>Clients Served</p></div>
+      <div class="asm"><strong>6<span>+</span></strong><p>Years in Market</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div style="max-width:1160px;margin:0 auto">
+    <div class="ind-header reveal">
+      <div><div class="eyebrow"><div class="eyebrow-line"></div><span>Sectors</span></div><h2 class="sec-title">Industries We Serve</h2></div>
+      <p class="sec-sub">A proven candidate network across Vietnam's most strategically important industrial and technology sectors.</p>
+    </div>
+    <div class="ind-grid reveal">
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><span class="ind-name">Electronics Manufacturing</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M15 6H9l-3 8h12l-3-8z"/></svg></div><span class="ind-name">Automotive & EV</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><rect x="14" y="14" width="8" height="8" rx="1"/></svg></div><span class="ind-name">Factory Automation</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><span class="ind-name">Precision Engineering</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div><span class="ind-name">Semiconductor & IC</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10z"/></svg></div><span class="ind-name">Oil, Gas & Energy</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div><span class="ind-name">Renewable Energy</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span class="ind-name">Healthcare & Medical</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg></div><span class="ind-name">ICT & Software</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><span class="ind-name">Garment & Textile</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><span class="ind-name">Logistics & Supply Chain</span></div>
+      <div class="ind-card"><div class="ind-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><span class="ind-name">Technical Trading</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONS -->
+<section id="positions">
+  <div class="pos-inner">
+    <div>
+      <div class="eyebrow reveal"><div class="eyebrow-line"></div><span>Roles We Fill</span></div>
+      <h2 class="sec-title reveal">Positions We Place</h2>
+      <p class="sec-sub reveal">From plant-floor leadership to board-level executives — covering every critical function.</p>
+      <div class="pos-grid reveal">
+        <div class="pos-item"><div class="pos-dot"></div>Plant Manager / Director</div>
+        <div class="pos-item"><div class="pos-dot"></div>General Manager / CEO</div>
+        <div class="pos-item"><div class="pos-dot"></div>CFO / Finance Director</div>
+        <div class="pos-item"><div class="pos-dot"></div>HR Director / Manager</div>
+        <div class="pos-item"><div class="pos-dot"></div>Production Manager</div>
+        <div class="pos-item"><div class="pos-dot"></div>QA / QC Manager</div>
+        <div class="pos-item"><div class="pos-dot"></div>Supply Chain Manager</div>
+        <div class="pos-item"><div class="pos-dot"></div>Purchasing Manager</div>
+        <div class="pos-item"><div class="pos-dot"></div>Sales Engineer</div>
+        <div class="pos-item"><div class="pos-dot"></div>Technical Sales Manager</div>
+        <div class="pos-item"><div class="pos-dot"></div>R&D / Process Engineer</div>
+        <div class="pos-item"><div class="pos-dot"></div>IC / Chip Design Engineer</div>
+        <div class="pos-item"><div class="pos-dot"></div>Embedded Software Engineer</div>
+        <div class="pos-item"><div class="pos-dot"></div>Country Manager</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="pos-callout">
+        <h4>Active Candidate Network</h4>
+        <div class="pos-callout-num">10,000+</div>
+        <div class="pos-callout-sub">Screened professionals across industrial & ICT sectors</div>
+      </div>
+      <div class="pos-mini">
+        <div class="pm"><strong>100+</strong><span>Clients since 2019</span></div>
+        <div class="pm"><strong>C-Suite</strong><span>Search capability</span></div>
+        <div class="pm"><strong>APAC</strong><span>Regional reach</span></div>
+        <div class="pm"><strong>100%</strong><span>Confidential</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-header reveal">
+      <div class="eyebrow"><div class="eyebrow-line"></div><span>Our Difference</span></div>
+      <h2 class="sec-title">Why Talent Solutions Vietnam</h2>
+      <p class="sec-sub" style="margin:0 auto">What distinguishes us from generalist agencies — and why leading manufacturers trust us with their most critical hires.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3>Former Global Search Firm Consultants</h3><p>Our team has direct experience at leading international executive search firms. Global methodology combined with deep Vietnam market knowledge.</p></div>
+      <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div><h3>Industrial Domain Knowledge</h3><p>We understand the roles, not just the titles. Our consultants have genuine knowledge of manufacturing and ICT — enabling faster, better-quality shortlists.</p></div>
+      <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Competitive Fee Structure</h3><p>Our lean model means significantly lower fees than large international firms — without compromising on quality or guaranteed delivery timescales.</p></div>
+      <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Guaranteed Delivery Timelines</h3><p>We commit to agreed timescales and deliver fully screened, interviewed shortlists — not raw CV stacks. Clients know exactly when to expect results.</p></div>
+      <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h3>Long-Term Partnership Focus</h3><p>Many clients trust us for repeat engagements across multiple functions, business cycles, and facility expansions. We think beyond individual placements.</p></div>
+      <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><h3>Total Confidentiality</h3><p>All mandates — especially C-level and sensitive replacements — are handled with complete discretion. We never advertise without explicit client consent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="proc-inner">
+    <div class="proc-top reveal">
+      <div>
+        <div class="eyebrow proc-title-eyebrow"><div class="eyebrow-line" style="background:rgba(255,255,255,.2)"></div><span style="color:#4DB3F0">How We Work</span></div>
+        <h2 class="proc-title">Our Search Process</h2>
+      </div>
+      <p class="proc-sub">A structured, accountable search methodology developed from global executive search standards — applied with the speed and precision your business demands.</p>
+    </div>
+    <div class="proc-steps reveal">
+      <div class="proc-step"><div class="proc-circle">1</div><h3>Brief & Discovery</h3><p>Deep-dive into role, culture, and success criteria</p></div>
+      <div class="proc-step"><div class="proc-circle">2</div><h3>Market Mapping</h3><p>Identify target companies and passive pools</p></div>
+      <div class="proc-step"><div class="proc-circle">3</div><h3>Direct Approach</h3><p>Confidential outreach to qualified candidates</p></div>
+      <div class="proc-step"><div class="proc-circle">4</div><h3>Assessment</h3><p>Competency and cultural-fit evaluation</p></div>
+      <div class="proc-step"><div class="proc-circle">5</div><h3>Shortlist Delivery</h3><p>3–5 fully vetted candidates with profiles</p></div>
+      <div class="proc-step"><div class="proc-circle">6</div><h3>Offer & Onboarding</h3><p>Negotiation support and placement guarantee</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-inner">
+    <div class="testi-top reveal">
+      <div><div class="eyebrow"><div class="eyebrow-line"></div><span>Client Confidence</span></div><h2 class="sec-title">What Our Clients Say</h2></div>
+      <p class="sec-sub">Feedback from manufacturers, technical firms, and global enterprises who have trusted us with their most critical hires.</p>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-top-row"><div class="testi-stars">★★★★★</div><div class="quote-mark">"</div></div>
+        <p class="testi-body">TSV found us a Plant Manager who fit both our technical requirements and our Japanese work culture precisely. Their understanding of what we needed made the whole process genuinely smooth.</p>
+        <div class="testi-author"><div class="testi-av">KT</div><div><span class="testi-name">K. Tanaka</span><span class="testi-role">HR Director · Japanese Electronics Manufacturer</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-top-row"><div class="testi-stars">★★★★★</div><div class="quote-mark">"</div></div>
+        <p class="testi-body">We engaged Talent Solutions for our factory setup in Binh Duong. They handled multiple critical hires simultaneously and delivered on our launch timeline. Highly recommended for greenfield projects.</p>
+        <div class="testi-author"><div class="testi-av b">ML</div><div><span class="testi-name">M. Laurent</span><span class="testi-role">Operations Director · European Industrial Group</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-top-row"><div class="testi-stars">★★★★★</div><div class="quote-mark">"</div></div>
+        <p class="testi-body">Their semiconductor candidate network is genuinely impressive. They placed two IC design engineers in roles we had been unable to fill for months through other channels.</p>
+        <div class="testi-author"><div class="testi-av g">SN</div><div><span class="testi-name">S. Nguyen</span><span class="testi-role">Technical Director · Semiconductor Company</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-section">
+  <div class="cta-inner" style="max-width:1160px;margin:0 auto">
+    <div class="reveal">
+      <div class="eyebrow"><div class="eyebrow-line"></div><span>Get Started</span></div>
+      <h2 class="sec-title">Ready to find the right talent?</h2>
+      <p class="sec-sub">Tell us about your hiring challenge. We respond within one business day with a clear, tailored approach.</p>
+      <div class="cta-trust">
+        <div class="cta-ti"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,4"/></svg><span>Response within one business day</span></div>
+        <div class="cta-ti"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,4"/></svg><span>Full confidentiality guaranteed on all inquiries</span></div>
+        <div class="cta-ti"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,4"/></svg><span>Initial consultation is complimentary</span></div>
+        <div class="cta-ti"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,4"/></svg><span>Available in English and Japanese</span></div>
+      </div>
+    </div>
+    <div class="cform reveal">
+      <div class="cform-title">Book a Consultation</div>
+      <div class="cform-sub">Complete the form and we will be in touch within 24 hours.</div>
+      <div class="form-row">
+        <div class="ff"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="ff"><label>Company</label><input type="text" placeholder="Company name"></div>
+      </div>
+      <div class="form-row">
+        <div class="ff"><label>Email</label><input type="email" placeholder="Business email"></div>
+        <div class="ff"><label>Phone / WhatsApp</label><input type="tel" placeholder="+84 or +81..."></div>
+      </div>
+      <div class="ff"><label>Type of Inquiry</label><select><option disabled selected>Select...</option><option>Executive / C-Level Search</option><option>Industrial Manufacturing Hire</option><option>Factory Setup Project</option><option>ICT / Semiconductor Search</option><option>Technical Trading / Sales</option><option>Multiple Positions</option><option>Candidate Inquiry</option></select></div>
+      <div class="ff"><label>Message</label><textarea placeholder="Briefly describe your hiring challenge..."></textarea></div>
+      <button class="form-btn">Send Consultation Request <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></button>
+      <p class="form-note"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="8" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg> All inquiries handled in strict confidence</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="logo" style="cursor:default">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#0D2E52"/><circle cx="17.5" cy="17.5" r="8" stroke="#1A6FC4" stroke-width="2" fill="none"/><line x1="17.5" y1="13" x2="17.5" y2="22" stroke="white" stroke-width="1.8" stroke-linecap="round"/><line x1="13" y1="17.5" x2="22" y2="17.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><line x1="24.2" y1="24.2" x2="31" y2="31" stroke="#1A6FC4" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="logo-text"><span class="lt1" style="color:#fff">Talent Solutions Vietnam</span><span class="lt2">Executive Search</span></div>
+        </div>
+        <p class="footer-desc">Specialized executive search and headhunting partner for industrial manufacturing, technical trading, engineering, and ICT in Vietnam and APAC. Est. 2019.</p>
+        <div class="footer-tag"><p>"Intelligent Resourcing for Industrial Vietnam"</p></div>
+      </div>
+      <div class="fcol"><div class="fcol-h">Services</div><a href="#">Executive Search</a><a href="#">Industrial Hiring</a><a href="#">Factory Setup</a><a href="#">ICT & Semiconductor</a><a href="#">Japanese FDI</a></div>
+      <div class="fcol"><div class="fcol-h">Industries</div><a href="#">Electronics</a><a href="#">Automotive</a><a href="#">Semiconductor</a><a href="#">Engineering</a><a href="#">ICT & Software</a><a href="#">Energy</a></div>
+      <div class="fcol"><div class="fcol-h">Company</div><a onclick="showPage('about')" style="cursor:pointer">About Us</a><a onclick="showPage('blog')" style="cursor:pointer">Insights</a><a onclick="showPage('contact')" style="cursor:pointer">Contact</a><a href="#">LinkedIn</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Talent Solutions Vietnam. All rights reserved.</p>
+      <div style="display:flex;align-items:center;gap:14px"><span style="font-size:12px;color:rgba(255,255,255,.25)">Ho Chi Minh City, Vietnam</span><div class="footer-badge">Est. 2019</div></div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /page-home -->
+
+<!-- ═══ ABOUT (simplified) ═══ -->
+<div class="page" id="page-about">
+  <div style="background:var(--navy);padding:96px 2.5rem 80px;margin-top:68px">
+    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center">
+      <div>
+        <div class="eyebrow"><div class="eyebrow-line" style="background:rgba(255,255,255,.2)"></div><span style="color:#4DB3F0">Our Story</span></div>
+        <h1 style="font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);font-weight:700;color:#fff;line-height:1.15;margin-bottom:14px;letter-spacing:-.3px">A Specialized Talent Partner for Industrial Vietnam</h1>
+        <p style="font-size:16px;color:rgba(255,255,255,.58);line-height:1.8;margin-bottom:24px">Founded in 2019 by experienced executive search professionals from global firms. Built to deliver specialized, high-quality headhunting for industrial and technical sectors in Vietnam and APAC.</p>
+        <span class="btn-hero-primary" onclick="showPage('contact')">Work With Us <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></span>
+      </div>
+      <div class="as-metrics"><div class="asm"><strong>2019<span></span></strong><p>Year Established</p></div><div class="asm"><strong>10K<span>+</span></strong><p>Candidate Network</p></div><div class="asm"><strong>100<span>+</span></strong><p>Clients Served</p></div><div class="asm"><strong>6<span>+</span></strong><p>Years in Market</p></div></div>
+    </div>
+  </div>
+  <section style="background:#fff">
+    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px">
+      <div>
+        <div class="eyebrow"><div class="eyebrow-line"></div><span>Who We Are</span></div>
+        <h2 class="sec-title">Senior-led. Sector-focused.<br>Results-driven.</h2>
+        <p style="font-size:15.5px;color:var(--body);line-height:1.82;margin-top:18px;margin-bottom:14px">Talent Solutions Vietnam was established by experienced headhunting professionals who previously worked at leading global executive search firms. We operate as a lean, senior-led firm — no junior researchers handling your mandate, no high overhead driving up fees.</p>
+        <p style="font-size:15.5px;color:var(--body);line-height:1.82">Our core strength lies in industrial manufacturing and technical sectors, where we have built one of Vietnam's most extensive passive candidate networks across engineering, operations, supply chain, technical sales, finance, HR, and ICT.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" style="width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:1.7"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><h3>Global Methodology, Local Expertise</h3><p>International search standards combined with deep Vietnam market knowledge — understanding both global expectations and local candidate dynamics.</p></div>
+        <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" style="width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:1.7"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3>Accountability & Commitment</h3><p>We guarantee timescales, provide fully interviewed shortlists, and remain engaged through onboarding — protecting your investment from brief to placement.</p></div>
+        <div class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" style="width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:1.7"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h3>Long-Term Partnerships</h3><p>Many of our clients have partnered with us across multiple hiring cycles. We think in terms of long-term relationships, not individual placements.</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--navy);padding:80px 2.5rem;text-align:center">
+    <div style="max-width:580px;margin:0 auto">
+      <div class="eyebrow" style="justify-content:center"><div class="eyebrow-line" style="background:rgba(255,255,255,.2)"></div><span style="color:#4DB3F0">Start a Conversation</span></div>
+      <h2 style="font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:700;color:#fff;margin-bottom:12px;letter-spacing:-.2px">Ready to work together?</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.52);margin-bottom:28px;line-height:1.75">Tell us about your hiring challenge and we will respond within one business day.</p>
+      <span class="btn-hero-primary" onclick="showPage('contact')">Contact Us <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></span>
+    </div>
+  </section>
+  <footer style="background:var(--navy);border-top:1px solid rgba(255,255,255,.07);padding:28px 2.5rem"><div style="max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px"><p style="font-size:12px;color:rgba(255,255,255,.25)">© 2024 Talent Solutions Vietnam</p><div style="display:flex;gap:18px"><span onclick="showPage('home')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Home</span><span onclick="showPage('about')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">About</span><span onclick="showPage('blog')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Insights</span><span onclick="showPage('contact')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Contact</span></div></div></footer>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="page" id="page-contact">
+  <div style="background:var(--navy);padding:88px 2.5rem 72px;margin-top:68px">
+    <div style="max-width:1160px;margin:0 auto">
+      <div class="eyebrow"><div class="eyebrow-line" style="background:rgba(255,255,255,.2)"></div><span style="color:#4DB3F0">Get in Touch</span></div>
+      <h1 style="font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);font-weight:700;color:#fff;line-height:1.15;margin-bottom:12px;letter-spacing:-.3px">Let's Start a Conversation</h1>
+      <p style="font-size:16px;color:rgba(255,255,255,.52);max-width:500px;line-height:1.78">All inquiries are handled with full confidentiality. We respond within one business day.</p>
+    </div>
+  </div>
+  <section style="background:#fff">
+    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start">
+      <div>
+        <h2 style="font-size:20px;font-weight:700;color:var(--navy);margin-bottom:26px">Contact Information</h2>
+        <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:32px">
+          <div style="display:flex;gap:14px;align-items:flex-start"><div style="width:42px;height:42px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px">Office</div><div style="font-size:14px;color:var(--body)">Ho Chi Minh City, Vietnam</div></div></div>
+          <div style="display:flex;gap:14px;align-items:flex-start"><div style="width:42px;height:42px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px">Email</div><div style="font-size:14px;color:var(--body)">info@talentsolutionsvn.com</div></div></div>
+          <div style="display:flex;gap:14px;align-items:flex-start"><div style="width:42px;height:42px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.06 1.18 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div><div><div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px">WhatsApp / Zalo</div><div style="font-size:14px;color:var(--body)">Available for direct consultation</div></div></div>
+          <div style="display:flex;gap:14px;align-items:flex-start"><div style="width:42px;height:42px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><div><div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px">LinkedIn</div><div style="font-size:14px;color:var(--body)">Talent Solutions Vietnam</div></div></div>
+        </div>
+        <div style="background:var(--blue-light);border-radius:12px;padding:20px;border-left:3px solid var(--blue)">
+          <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px">Confidentiality Guaranteed</div>
+          <p style="font-size:13.5px;color:var(--body);line-height:1.75">All conversations are handled in strict confidence. Available in English and Japanese.</p>
+        </div>
+      </div>
+      <div class="cform">
+        <div class="cform-title">Send us a message</div>
+        <div class="cform-sub">We will respond within one business day.</div>
+        <div class="form-row"><div class="ff"><label>Full Name</label><input type="text" placeholder="Your name"></div><div class="ff"><label>Company</label><input type="text" placeholder="Company name"></div></div>
+        <div class="form-row"><div class="ff"><label>Email</label><input type="email" placeholder="Business email"></div><div class="ff"><label>Phone</label><input type="tel" placeholder="+84 or +81..."></div></div>
+        <div class="ff"><label>Inquiry Type</label><select><option disabled selected>Select...</option><option>Executive / C-Level Search</option><option>Industrial Manufacturing Hire</option><option>Factory Setup Project</option><option>ICT / Semiconductor Search</option><option>Technical Trading / Sales</option><option>Multiple Positions</option><option>Candidate Inquiry</option></select></div>
+        <div class="ff"><label>Message</label><textarea placeholder="Describe your hiring challenge..."></textarea></div>
+        <button class="form-btn">Send Message <svg viewBox="0 0 16 16"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9,3 14,8 9,13"/></svg></button>
+        <p class="form-note"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="8" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg> All inquiries handled in strict confidence</p>
+      </div>
+    </div>
+  </section>
+  <footer style="background:var(--navy);border-top:1px solid rgba(255,255,255,.07);padding:28px 2.5rem"><div style="max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px"><p style="font-size:12px;color:rgba(255,255,255,.25)">© 2024 Talent Solutions Vietnam</p><div style="display:flex;gap:18px"><span onclick="showPage('home')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Home</span><span onclick="showPage('about')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">About</span><span onclick="showPage('blog')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Insights</span><span onclick="showPage('contact')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Contact</span></div></div></footer>
+</div>
+
+<!-- ═══ BLOG ═══ -->
+<div class="page" id="page-blog">
+  <div style="background:var(--navy);padding:88px 2.5rem 72px;margin-top:68px">
+    <div style="max-width:1160px;margin:0 auto">
+      <div class="eyebrow"><div class="eyebrow-line" style="background:rgba(255,255,255,.2)"></div><span style="color:#4DB3F0">Knowledge & Insights</span></div>
+      <h1 style="font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);font-weight:700;color:#fff;line-height:1.15;margin-bottom:12px;letter-spacing:-.3px">Talent Insights for Industrial Vietnam</h1>
+      <p style="font-size:16px;color:rgba(255,255,255,.52);max-width:500px;line-height:1.78">Hiring trends, market intelligence, and recruitment advice for manufacturers and technical firms in Vietnam.</p>
+    </div>
+  </div>
+  <section style="background:#fff">
+    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;gap:52px;align-items:start">
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px" id="blogFilters">
+          <span onclick="filterBlog(this)" style="padding:7px 16px;border-radius:40px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer">All Topics</span>
+          <span onclick="filterBlog(this)" style="padding:7px 16px;border-radius:40px;border:1.5px solid var(--border2);color:var(--navy);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s">Manufacturing</span>
+          <span onclick="filterBlog(this)" style="padding:7px 16px;border-radius:40px;border:1.5px solid var(--border2);color:var(--navy);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s">ICT</span>
+          <span onclick="filterBlog(this)" style="padding:7px 16px;border-radius:40px;border:1.5px solid var(--border2);color:var(--navy);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s">Executive Search</span>
+          <span onclick="filterBlog(this)" style="padding:7px 16px;border-radius:40px;border:1.5px solid var(--border2);color:var(--navy);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s">Vietnam Market</span>
+        </div>
+        <!-- Featured -->
+        <div style="border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:22px;transition:all .22s" onmouseover="this.style.boxShadow='0 8px 32px rgba(26,111,196,.1)';this.style.borderColor='var(--blue-mid)'" onmouseout="this.style.boxShadow='';this.style.borderColor='var(--border)'">
+          <div style="height:180px;background:linear-gradient(135deg,var(--navy) 0%,#0D3872 100%);display:flex;align-items:flex-end;padding:24px;position:relative">
+            <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px"></div>
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),#4DB3F0)"></div>
+            <span style="position:relative;z-index:1;background:var(--blue);color:#fff;font-size:10px;font-weight:700;padding:4px 12px;border-radius:4px;letter-spacing:1px;text-transform:uppercase">Featured · Factory Setup</span>
+          </div>
+          <div style="padding:26px">
+            <h2 style="font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);margin-bottom:9px;line-height:1.35">How to Build a Leadership Team for a New Factory in Vietnam</h2>
+            <p style="font-size:13.5px;color:var(--body);line-height:1.75;margin-bottom:14px">Opening a factory in Vietnam requires more than finding a Plant Manager. This guide walks through the full talent roadmap based on our experience supporting Japanese, European, and American manufacturers entering the market.</p>
+            <div style="display:flex;gap:14px;font-size:11.5px;color:var(--muted);align-items:center"><span>March 2024</span><span>·</span><span>6 min read</span><span style="margin-left:auto;font-size:12.5px;font-weight:600;color:var(--blue)">Read Article →</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="border:1px solid var(--border);border-radius:12px;padding:20px;display:grid;grid-template-columns:68px 1fr;gap:16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--blue-mid)';this.style.background='var(--blue-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.background=''">
+            <div style="width:68px;height:68px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🏭</div>
+            <div><span style="background:var(--blue-light);color:var(--blue);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:1px;text-transform:uppercase">Vietnam Market</span><h3 style="font-size:14.5px;font-weight:700;color:var(--navy);margin:7px 0 4px;line-height:1.35">Why Passive Candidates Dominate Vietnam's Senior Manufacturing Talent Pool</h3><div style="font-size:11.5px;color:var(--muted)">Feb 2024 · 4 min read</div></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:12px;padding:20px;display:grid;grid-template-columns:68px 1fr;gap:16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--blue-mid)';this.style.background='var(--blue-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.background=''">
+            <div style="width:68px;height:68px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🇯🇵</div>
+            <div><span style="background:var(--blue-light);color:var(--blue);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:1px;text-transform:uppercase">Executive Search</span><h3 style="font-size:14.5px;font-weight:700;color:var(--navy);margin:7px 0 4px;line-height:1.35">Hiring for Japanese-Invested Factories in Vietnam: What Really Matters</h3><div style="font-size:11.5px;color:var(--muted)">Jan 2024 · 5 min read</div></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:12px;padding:20px;display:grid;grid-template-columns:68px 1fr;gap:16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--blue-mid)';this.style.background='var(--blue-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.background=''">
+            <div style="width:68px;height:68px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">💻</div>
+            <div><span style="background:var(--blue-light);color:var(--blue);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:1px;text-transform:uppercase">ICT</span><h3 style="font-size:14.5px;font-weight:700;color:var(--navy);margin:7px 0 4px;line-height:1.35">Vietnam's Semiconductor Boom: Talent Supply vs. Demand in 2024</h3><div style="font-size:11.5px;color:var(--muted)">Dec 2023 · 5 min read</div></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:12px;padding:20px;display:grid;grid-template-columns:68px 1fr;gap:16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--blue-mid)';this.style.background='var(--blue-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.background=''">
+            <div style="width:68px;height:68px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">📊</div>
+            <div><span style="background:var(--blue-light);color:var(--blue);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:1px;text-transform:uppercase">Vietnam Market</span><h3 style="font-size:14.5px;font-weight:700;color:var(--navy);margin:7px 0 4px;line-height:1.35">Vietnam Industrial Salary Benchmarks 2024: Engineering & Operations</h3><div style="font-size:11.5px;color:var(--muted)">Nov 2023 · 7 min read</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Sidebar -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="background:var(--off);border-radius:12px;padding:20px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Browse Topics</div>
+          <div style="display:flex;flex-direction:column;gap:1px">
+            <span style="padding:8px 10px;border-radius:7px;font-size:13.5px;color:var(--body);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:8px" onmouseover="this.style.background='#fff';this.style.color='var(--navy)'" onmouseout="this.style.background='';this.style.color='var(--body)'"><span style="width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0"></span>Manufacturing Hiring</span>
+            <span style="padding:8px 10px;border-radius:7px;font-size:13.5px;color:var(--body);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:8px" onmouseover="this.style.background='#fff';this.style.color='var(--navy)'" onmouseout="this.style.background='';this.style.color='var(--body)'"><span style="width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0"></span>ICT & Semiconductor</span>
+            <span style="padding:8px 10px;border-radius:7px;font-size:13.5px;color:var(--body);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:8px" onmouseover="this.style.background='#fff';this.style.color='var(--navy)'" onmouseout="this.style.background='';this.style.color='var(--body)'"><span style="width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0"></span>Executive Search</span>
+            <span style="padding:8px 10px;border-radius:7px;font-size:13.5px;color:var(--body);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:8px" onmouseover="this.style.background='#fff';this.style.color='var(--navy)'" onmouseout="this.style.background='';this.style.color='var(--body)'"><span style="width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0"></span>Japanese Enterprises</span>
+            <span style="padding:8px 10px;border-radius:7px;font-size:13.5px;color:var(--body);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:8px" onmouseover="this.style.background='#fff';this.style.color='var(--navy)'" onmouseout="this.style.background='';this.style.color='var(--body)'"><span style="width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0"></span>Factory Setup</span>
+            <span style="padding:8px 10px;border-radius:7px;font-size:13.5px;color:var(--body);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:8px" onmouseover="this.style.background='#fff';this.style.color='var(--navy)'" onmouseout="this.style.background='';this.style.color='var(--body)'"><span style="width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0"></span>Salary Benchmarks</span>
+          </div>
+        </div>
+        <div style="background:var(--navy);border-radius:12px;padding:24px;text-align:center">
+          <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:7px">Hiring now?</div>
+          <p style="font-size:13px;color:rgba(255,255,255,.48);margin-bottom:16px;line-height:1.65">Let us help you find the right talent for your team.</p>
+          <span class="btn-hero-primary" onclick="showPage('contact')" style="font-size:13px;padding:10px 18px;display:block;text-align:center;justify-content:center">Book Consultation</span>
+        </div>
+        <div style="background:var(--off);border-radius:12px;padding:20px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px">About TSV</div>
+          <div style="font-size:13.5px;color:var(--body);line-height:2">📍 Ho Chi Minh City, Vietnam<br>🗓 Est. 2019<br>🤝 100+ clients served<br>👥 10,000+ candidates<br>🌏 Vietnam & APAC</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer style="background:var(--navy);border-top:1px solid rgba(255,255,255,.07);padding:28px 2.5rem"><div style="max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px"><p style="font-size:12px;color:rgba(255,255,255,.25)">© 2024 Talent Solutions Vietnam</p><div style="display:flex;gap:18px"><span onclick="showPage('home')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Home</span><span onclick="showPage('about')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">About</span><span onclick="showPage('blog')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Insights</span><span onclick="showPage('contact')" style="font-size:13px;color:rgba(255,255,255,.4);cursor:pointer">Contact</span></div></div></footer>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>20));
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const el=document.getElementById('nav-'+id);if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('navLinks').classList.remove('open');
+  setTimeout(observeReveal,80);
+}
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open')}
+function observeReveal(){
+  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}}),{threshold:.1});
+  document.querySelectorAll('.page.active .reveal').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('visible');
+    else io.observe(el);
+  });
+}
+function filterBlog(el){
+  document.querySelectorAll('#blogFilters span').forEach(b=>{b.style.background='transparent';b.style.color='var(--navy)';b.style.borderColor='var(--border2)'});
+  el.style.background='var(--navy)';el.style.color='#fff';el.style.borderColor='var(--navy)';
+}
+observeReveal();
+</script>
+</body>
+</html>
